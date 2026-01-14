@@ -1,0 +1,746 @@
+Microsoft Windows [Version 10.0.19045.6466]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\xampp\mysql\bin>mysql.exe -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 8
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> create database accesories;
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [(none)]> use accesories;
+Database changed
+MariaDB [accesories]> create table product
+    -> (
+    -> pid int primary key,
+    -> name varchar(20),
+    -> price float(7,2),
+    -> ano int);
+Query OK, 0 rows affected (0.029 sec)
+
+MariaDB [accesories]> desc product;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| pid   | int(11)     | NO   | PRI | NULL    |       |
+| name  | varchar(20) | YES  |     | NULL    |       |
+| price | float(7,2)  | YES  |     | NULL    |       |
+| ano   | int(11)     | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+4 rows in set (0.026 sec)
+
+MariaDB [accesories]> insert into product
+    -> values(1,"Laptop",65000,2);
+Query OK, 1 row affected (0.063 sec)
+
+MariaDB [accesories]> insert into product
+    -> values(2,"Lap bag",300,0)
+    -> ,(3,"TV",52300,4);
+Query OK, 2 rows affected (0.006 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+MariaDB [accesories]> insert into product
+    -> values(4,"Bluetooth sp",5500,0);
+Query OK, 1 row affected (0.010 sec)
+
+MariaDB [accesories]> select * from product;
++-----+--------------+----------+------+
+| pid | name         | price    | ano  |
++-----+--------------+----------+------+
+|   1 | Laptop       | 65000.00 |    2 |
+|   2 | Lap bag      |   300.00 |    0 |
+|   3 | TV           | 52300.00 |    4 |
+|   4 | Bluetooth sp |  5500.00 |    0 |
++-----+--------------+----------+------+
+4 rows in set (0.001 sec)
+
+MariaDB [accesories]> update product
+    -> set ano = "Null"
+    -> where ano = 0;
+Query OK, 0 rows affected, 2 warnings (0.001 sec)
+Rows matched: 2  Changed: 0  Warnings: 2
+
+MariaDB [accesories]> select * from product;
++-----+--------------+----------+------+
+| pid | name         | price    | ano  |
++-----+--------------+----------+------+
+|   1 | Laptop       | 65000.00 |    2 |
+|   2 | Lap bag      |   300.00 |    0 |
+|   3 | TV           | 52300.00 |    4 |
+|   4 | Bluetooth sp |  5500.00 |    0 |
++-----+--------------+----------+------+
+4 rows in set (0.001 sec)
+
+MariaDB [accesories]> select Product.name,Accesory.name
+    -> ;
+ERROR 1109 (42S02): Unknown table 'Product' in field list
+MariaDB [accesories]> alter table product
+    -> add foreign key(ano)
+    -> references product(pid);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`accesories`.`#sql-1a38_8`, CONSTRAINT `#sql-1a38_8_ibfk_1` FOREIGN KEY (`ano`) REFERENCES `product` (`pid`))
+MariaDB [accesories]> alter table product
+    -> add foreign key(ano)
+    -> references product(pid);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`accesories`.`#sql-1a38_8`, CONSTRAINT `#sql-1a38_8_ibfk_1` FOREIGN KEY (`ano`) REFERENCES `product` (`pid`))
+MariaDB [accesories]>
+MariaDB [accesories]> alter table product
+    -> add foreign key(ano)
+    -> references product(pid);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`accesories`.`#sql-1a38_8`, CONSTRAINT `#sql-1a38_8_ibfk_1` FOREIGN KEY (`ano`) REFERENCES `product` (`pid`))
+MariaDB [accesories]> show create table product;
++---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table   | Create Table                                                                                                                                                                                                                                    |
++---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| product | CREATE TABLE `product` (
+  `pid` int(11) NOT NULL,
+  `name` varchar(20) DEFAULT NULL,
+  `price` float(7,2) DEFAULT NULL,
+  `ano` int(11) DEFAULT NULL,
+  PRIMARY KEY (`pid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci |
++---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.000 sec)
+
+MariaDB [accesories]> alter table product
+    -> add foreign key(ano)
+    -> references product(pid);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`accesories`.`#sql-1a38_8`, CONSTRAINT `#sql-1a38_8_ibfk_1` FOREIGN KEY (`ano`) REFERENCES `product` (`pid`))
+MariaDB [accesories]> references product(pid);
+ERROR 2006 (HY000): MySQL server has gone away
+No connection. Trying to reconnect...
+Connection id:    9
+Current database: accesories
+
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'references product(pid)' at line 1
+MariaDB [accesories]> show tables;
++----------------------+
+| Tables_in_accesories |
++----------------------+
+| product              |
++----------------------+
+1 row in set (0.082 sec)
+
+MariaDB [accesories]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| accesories         |
+| ass2               |
+| ass3               |
+| countries          |
+| db3                |
+| dec14              |
+| dec18              |
+| dec2112            |
+| dec2412            |
+| e1                 |
+| emp                |
+| employee           |
+| hotelbooking       |
+| iii                |
+| implementation     |
+| information_schema |
+| my1                |
+| my2                |
+| mydata             |
+| mydb               |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| pract              |
+| pract1             |
+| school             |
+| stu                |
+| student            |
+| test               |
+| user               |
++--------------------+
+30 rows in set (0.288 sec)
+
+MariaDB [accesories]> use ass3;
+Database changed
+MariaDB [ass3]> show tables;
++----------------+
+| Tables_in_ass3 |
++----------------+
+| department     |
+| dummy          |
+| dummy1         |
+| emp            |
+| employee       |
+| job            |
++----------------+
+6 rows in set (0.001 sec)
+
+MariaDB [ass3]> select * from employee;
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+
+| Employee_id | First_Name | Last_Name | Email         | Phone_Number | Hire_Date  | Job_Id     | Salary   | Commision_PCT | Manager_Id | Department_Id |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+
+|         100 | Steven     | King      | not available |   2147483647 | 1987-06-17 | 0000-00-00 | 24000.00 |          0.10 |        200 |            10 |
+|         101 | Neena      | Kocchar   | not available |   2147483647 | 1987-06-18 | 0000-00-00 | 17000.00 |          0.10 |        200 |            10 |
+|         102 | Lex        | DE Haan   | not available |   2147483647 | 1987-06-19 | 0000-00-00 | 17000.00 |          0.10 |        200 |            60 |
+|         103 | Alexander  | ANhold    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 |
+|         104 | Bruce      | Ernast    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 |
+|         105 | David      | Austin    | not available |   2147483647 | 1987-06-22 | 0000-00-00 |  5000.00 |          0.10 |        103 |            60 |
+|         106 | David      | Valli     | not available |   2147483647 | 1987-06-23 | 0000-00-00 |  5000.00 |          0.10 |        103 |            60 |
+|         107 | Diara      | Lorentz   | not available |   2147483647 | 1987-06-24 | 0000-00-00 |  5000.00 |          0.10 |        103 |            30 |
+|         108 | Nancy      | Greenberg | not available |   2147483647 | 1987-06-24 | 0000-00-00 | 12000.00 |          0.10 |        145 |            80 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | 0000-00-00 | 10000.00 |          0.10 |        145 |            80 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | 0          |  1000.00 |          0.10 |        145 |            80 |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+
+11 rows in set (0.186 sec)
+
+MariaDB [ass3]> select First_Name as "First Name",Last_Name as "Last Name"
+    -> from employee;
++------------+-----------+
+| First Name | Last Name |
++------------+-----------+
+| Steven     | King      |
+| Neena      | Kocchar   |
+| Lex        | DE Haan   |
+| Alexander  | ANhold    |
+| Bruce      | Ernast    |
+| David      | Austin    |
+| David      | Valli     |
+| Diara      | Lorentz   |
+| Nancy      | Greenberg |
+| Daniel     | Faviet    |
+| Daniel     | Faviet    |
++------------+-----------+
+11 rows in set (0.002 sec)
+
+MariaDB [ass3]> select distinct department_id from emloyee;
+ERROR 1146 (42S02): Table 'ass3.emloyee' doesn't exist
+MariaDB [ass3]> select distinct department_id from employee;
++---------------+
+| department_id |
++---------------+
+|            10 |
+|            60 |
+|            30 |
+|            80 |
++---------------+
+4 rows in set (0.001 sec)
+
+MariaDB [ass3]> select * from employee
+    -> order by First_Name desc;
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+
+| Employee_id | First_Name | Last_Name | Email         | Phone_Number | Hire_Date  | Job_Id     | Salary   | Commision_PCT | Manager_Id | Department_Id |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+
+|         100 | Steven     | King      | not available |   2147483647 | 1987-06-17 | 0000-00-00 | 24000.00 |          0.10 |        200 |            10 |
+|         101 | Neena      | Kocchar   | not available |   2147483647 | 1987-06-18 | 0000-00-00 | 17000.00 |          0.10 |        200 |            10 |
+|         108 | Nancy      | Greenberg | not available |   2147483647 | 1987-06-24 | 0000-00-00 | 12000.00 |          0.10 |        145 |            80 |
+|         102 | Lex        | DE Haan   | not available |   2147483647 | 1987-06-19 | 0000-00-00 | 17000.00 |          0.10 |        200 |            60 |
+|         107 | Diara      | Lorentz   | not available |   2147483647 | 1987-06-24 | 0000-00-00 |  5000.00 |          0.10 |        103 |            30 |
+|         106 | David      | Valli     | not available |   2147483647 | 1987-06-23 | 0000-00-00 |  5000.00 |          0.10 |        103 |            60 |
+|         105 | David      | Austin    | not available |   2147483647 | 1987-06-22 | 0000-00-00 |  5000.00 |          0.10 |        103 |            60 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | 0000-00-00 | 10000.00 |          0.10 |        145 |            80 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | 0          |  1000.00 |          0.10 |        145 |            80 |
+|         104 | Bruce      | Ernast    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 |
+|         103 | Alexander  | ANhold    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+
+11 rows in set (0.001 sec)
+
+MariaDB [ass3]> alter table employee
+    -> add column pf float(5,2);
+Query OK, 0 rows affected (0.155 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [ass3]> update employee
+    -> set pf = salary * 0.15;
+Query OK, 11 rows affected, 7 warnings (0.013 sec)
+Rows matched: 11  Changed: 11  Warnings: 7
+
+MariaDB [ass3]> select * from employee;
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+| Employee_id | First_Name | Last_Name | Email         | Phone_Number | Hire_Date  | Job_Id     | Salary   | Commision_PCT | Manager_Id | Department_Id | pf     |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+|         100 | Steven     | King      | not available |   2147483647 | 1987-06-17 | 0000-00-00 | 24000.00 |          0.10 |        200 |            10 | 999.99 |
+|         101 | Neena      | Kocchar   | not available |   2147483647 | 1987-06-18 | 0000-00-00 | 17000.00 |          0.10 |        200 |            10 | 999.99 |
+|         102 | Lex        | DE Haan   | not available |   2147483647 | 1987-06-19 | 0000-00-00 | 17000.00 |          0.10 |        200 |            60 | 999.99 |
+|         103 | Alexander  | ANhold    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         104 | Bruce      | Ernast    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         105 | David      | Austin    | not available |   2147483647 | 1987-06-22 | 0000-00-00 |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         106 | David      | Valli     | not available |   2147483647 | 1987-06-23 | 0000-00-00 |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         107 | Diara      | Lorentz   | not available |   2147483647 | 1987-06-24 | 0000-00-00 |  5000.00 |          0.10 |        103 |            30 | 750.00 |
+|         108 | Nancy      | Greenberg | not available |   2147483647 | 1987-06-24 | 0000-00-00 | 12000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | 0000-00-00 | 10000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | 0          |  1000.00 |          0.10 |        145 |            80 | 150.00 |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+11 rows in set (0.000 sec)
+
+MariaDB [ass3]> select First_Name,Last_Name,pf from employe
+    -> e
+    -> ;
+ERROR 1146 (42S02): Table 'ass3.employe' doesn't exist
+MariaDB [ass3]> select Fisrt_Name,Last_NAme,pf from employee;
+ERROR 1054 (42S22): Unknown column 'Fisrt_Name' in 'field list'
+MariaDB [ass3]> select First_Name,Last_NAme,pf from employee;
++------------+-----------+--------+
+| First_Name | Last_NAme | pf     |
++------------+-----------+--------+
+| Steven     | King      | 999.99 |
+| Neena      | Kocchar   | 999.99 |
+| Lex        | DE Haan   | 999.99 |
+| Alexander  | ANhold    | 999.99 |
+| Bruce      | Ernast    | 999.99 |
+| David      | Austin    | 750.00 |
+| David      | Valli     | 750.00 |
+| Diara      | Lorentz   | 750.00 |
+| Nancy      | Greenberg | 999.99 |
+| Daniel     | Faviet    | 999.99 |
+| Daniel     | Faviet    | 150.00 |
++------------+-----------+--------+
+11 rows in set (0.000 sec)
+
+MariaDB [ass3]> select First_Name,Last_Name from employee
+    -> order by salary;
++------------+-----------+
+| First_Name | Last_Name |
++------------+-----------+
+| Daniel     | Faviet    |
+| Diara      | Lorentz   |
+| David      | Valli     |
+| David      | Austin    |
+| Bruce      | Ernast    |
+| Alexander  | ANhold    |
+| Daniel     | Faviet    |
+| Nancy      | Greenberg |
+| Lex        | DE Haan   |
+| Neena      | Kocchar   |
+| Steven     | King      |
++------------+-----------+
+11 rows in set (0.001 sec)
+
+MariaDB [ass3]> select max(salary),min(Salary) from employee;
++-------------+-------------+
+| max(salary) | min(Salary) |
++-------------+-------------+
+|    24000.00 |     1000.00 |
++-------------+-------------+
+1 row in set (0.006 sec)
+
+MariaDB [ass3]> select avg(salary),count(*) from employee;
++--------------+----------+
+| avg(salary)  | count(*) |
++--------------+----------+
+| 10545.454545 |       11 |
++--------------+----------+
+1 row in set (0.001 sec)
+
+MariaDB [ass3]> select count(*) from employee;
++----------+
+| count(*) |
++----------+
+|       11 |
++----------+
+1 row in set (0.000 sec)
+
+MariaDB [ass3]> select * from employee;
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+| Employee_id | First_Name | Last_Name | Email         | Phone_Number | Hire_Date  | Job_Id     | Salary   | Commision_PCT | Manager_Id | Department_Id | pf     |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+|         100 | Steven     | King      | not available |   2147483647 | 1987-06-17 | 0000-00-00 | 24000.00 |          0.10 |        200 |            10 | 999.99 |
+|         101 | Neena      | Kocchar   | not available |   2147483647 | 1987-06-18 | 0000-00-00 | 17000.00 |          0.10 |        200 |            10 | 999.99 |
+|         102 | Lex        | DE Haan   | not available |   2147483647 | 1987-06-19 | 0000-00-00 | 17000.00 |          0.10 |        200 |            60 | 999.99 |
+|         103 | Alexander  | ANhold    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         104 | Bruce      | Ernast    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         105 | David      | Austin    | not available |   2147483647 | 1987-06-22 | 0000-00-00 |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         106 | David      | Valli     | not available |   2147483647 | 1987-06-23 | 0000-00-00 |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         107 | Diara      | Lorentz   | not available |   2147483647 | 1987-06-24 | 0000-00-00 |  5000.00 |          0.10 |        103 |            30 | 750.00 |
+|         108 | Nancy      | Greenberg | not available |   2147483647 | 1987-06-24 | 0000-00-00 | 12000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | 0000-00-00 | 10000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | 0          |  1000.00 |          0.10 |        145 |            80 | 150.00 |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+11 rows in set (0.000 sec)
+
+MariaDB [ass3]> select distinct(department_id) from employee;
++---------------+
+| department_id |
++---------------+
+|            10 |
+|            60 |
+|            30 |
+|            80 |
++---------------+
+4 rows in set (0.000 sec)
+
+MariaDB [ass3]> select * from employee
+    -> limit 10;
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+| Employee_id | First_Name | Last_Name | Email         | Phone_Number | Hire_Date  | Job_Id     | Salary   | Commision_PCT | Manager_Id | Department_Id | pf     |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+|         100 | Steven     | King      | not available |   2147483647 | 1987-06-17 | 0000-00-00 | 24000.00 |          0.10 |        200 |            10 | 999.99 |
+|         101 | Neena      | Kocchar   | not available |   2147483647 | 1987-06-18 | 0000-00-00 | 17000.00 |          0.10 |        200 |            10 | 999.99 |
+|         102 | Lex        | DE Haan   | not available |   2147483647 | 1987-06-19 | 0000-00-00 | 17000.00 |          0.10 |        200 |            60 | 999.99 |
+|         103 | Alexander  | ANhold    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         104 | Bruce      | Ernast    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         105 | David      | Austin    | not available |   2147483647 | 1987-06-22 | 0000-00-00 |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         106 | David      | Valli     | not available |   2147483647 | 1987-06-23 | 0000-00-00 |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         107 | Diara      | Lorentz   | not available |   2147483647 | 1987-06-24 | 0000-00-00 |  5000.00 |          0.10 |        103 |            30 | 750.00 |
+|         108 | Nancy      | Greenberg | not available |   2147483647 | 1987-06-24 | 0000-00-00 | 12000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | 0000-00-00 | 10000.00 |          0.10 |        145 |            80 | 999.99 |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+10 rows in set (0.001 sec)
+
+MariaDB [ass3]> select * from employee
+    -> limit 2,10;
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+| Employee_id | First_Name | Last_Name | Email         | Phone_Number | Hire_Date  | Job_Id     | Salary   | Commision_PCT | Manager_Id | Department_Id | pf     |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+|         102 | Lex        | DE Haan   | not available |   2147483647 | 1987-06-19 | 0000-00-00 | 17000.00 |          0.10 |        200 |            60 | 999.99 |
+|         103 | Alexander  | ANhold    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         104 | Bruce      | Ernast    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         105 | David      | Austin    | not available |   2147483647 | 1987-06-22 | 0000-00-00 |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         106 | David      | Valli     | not available |   2147483647 | 1987-06-23 | 0000-00-00 |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         107 | Diara      | Lorentz   | not available |   2147483647 | 1987-06-24 | 0000-00-00 |  5000.00 |          0.10 |        103 |            30 | 750.00 |
+|         108 | Nancy      | Greenberg | not available |   2147483647 | 1987-06-24 | 0000-00-00 | 12000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | 0000-00-00 | 10000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | 0          |  1000.00 |          0.10 |        145 |            80 | 150.00 |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+9 rows in set (0.001 sec)
+
+MariaDB [ass3]> select first_name, last_name from employee
+    -> where salary not between 10000 and 15000;
++------------+-----------+
+| first_name | last_name |
++------------+-----------+
+| Steven     | King      |
+| Neena      | Kocchar   |
+| Lex        | DE Haan   |
+| David      | Austin    |
+| David      | Valli     |
+| Diara      | Lorentz   |
+| Daniel     | Faviet    |
++------------+-----------+
+7 rows in set (0.001 sec)
+
+MariaDB [ass3]> select employee * from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'from employee' at line 1
+MariaDB [ass3]> select employee * ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1
+MariaDB [ass3]> select employee*,department did;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'department did' at line 1
+MariaDB [ass3]> show tables;
++----------------+
+| Tables_in_ass3 |
++----------------+
+| department     |
+| dummy          |
+| dummy1         |
+| emp            |
+| employee       |
+| job            |
++----------------+
+6 rows in set (0.035 sec)
+
+MariaDB [ass3]> desc department;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| Department_ID   | int(11)     | YES  |     | NULL    |       |
+| department_name | varchar(30) | YES  |     | NULL    |       |
+| Manager_Id      | int(11)     | YES  |     | NULL    |       |
+| Location_Id     | int(11)     | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+4 rows in set (0.180 sec)
+
+MariaDB [ass3]> select employee *,department.department_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'department.department_id' at line 1
+MariaDB [ass3]> select employee *,department_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'department_id' at line 1
+MariaDB [ass3]> select first_name as "FName",Last_name as "LName",department_id from employee
+    -> where department_id in (30,100);
++-------+---------+---------------+
+| FName | LName   | department_id |
++-------+---------+---------------+
+| Diara | Lorentz |            30 |
++-------+---------+---------------+
+1 row in set (0.001 sec)
+
+MariaDB [ass3]> select first_name,last_name,salary from employee
+    -> where salary not between 10000 and 15000
+    -> and deartment_id in (30,100);
+ERROR 1054 (42S22): Unknown column 'deartment_id' in 'where clause'
+MariaDB [ass3]> select first_name,last_name,salary from employee
+    -> where salary not between 10000 and 15000
+    -> and department_id in (30,100);
++------------+-----------+---------+
+| first_name | last_name | salary  |
++------------+-----------+---------+
+| Diara      | Lorentz   | 5000.00 |
++------------+-----------+---------+
+1 row in set (0.000 sec)
+
+MariaDB [ass3]> select first_name,last_name,hire_date
+    -> from employee
+    -> where year(hire_date)
+    -> = '1987';
++------------+-----------+------------+
+| first_name | last_name | hire_date  |
++------------+-----------+------------+
+| Steven     | King      | 1987-06-17 |
+| Neena      | Kocchar   | 1987-06-18 |
+| Lex        | DE Haan   | 1987-06-19 |
+| Alexander  | ANhold    | 1987-06-20 |
+| Bruce      | Ernast    | 1987-06-20 |
+| David      | Austin    | 1987-06-22 |
+| David      | Valli     | 1987-06-23 |
+| Diara      | Lorentz   | 1987-06-24 |
+| Nancy      | Greenberg | 1987-06-24 |
+| Daniel     | Faviet    | 1987-06-26 |
+| Daniel     | Faviet    | 1987-06-26 |
++------------+-----------+------------+
+11 rows in set (0.001 sec)
+
+MariaDB [ass3]> select first_name from employee
+    -> where first_name like in ('%b%','%c%');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'in ('%b%','%c%')' at line 2
+MariaDB [ass3]> select first_name from employee
+    -> where first_name like '%b%' or first_name like '%c%';
++------------+
+| first_name |
++------------+
+| Bruce      |
+| Nancy      |
++------------+
+2 rows in set (0.000 sec)
+
+MariaDB [ass3]> select first_name from employee
+    -> where first_name in like ('%b','%c%');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'like ('%b','%c%')' at line 2
+MariaDB [ass3]> select first_name from employee
+    -> where first_name like in ('%b','%c%');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'in ('%b','%c%')' at line 2
+MariaDB [ass3]> select first_name from employee
+    -> where first_name like '%B%' or first_name like '%C%';
++------------+
+| first_name |
++------------+
+| Bruce      |
+| Nancy      |
++------------+
+2 rows in set (0.000 sec)
+
+MariaDB [ass3]> select first_name from employee
+    -> where first_name like '%B%' and first_name like '%C%';
++------------+
+| first_name |
++------------+
+| Bruce      |
++------------+
+1 row in set (0.000 sec)
+
+MariaDB [ass3]> select first_name from employee
+    -> where salary not in (4500,5000,15000);
++------------+
+| first_name |
++------------+
+| Steven     |
+| Neena      |
+| Lex        |
+| Alexander  |
+| Bruce      |
+| Nancy      |
+| Daniel     |
+| Daniel     |
++------------+
+8 rows in set (0.000 sec)
+
+MariaDB [ass3]> select first_name,salary from employee
+    -> where salary not in (4500,5000,15000);
++------------+----------+
+| first_name | salary   |
++------------+----------+
+| Steven     | 24000.00 |
+| Neena      | 17000.00 |
+| Lex        | 17000.00 |
+| Alexander  | 10000.00 |
+| Bruce      | 10000.00 |
+| Nancy      | 12000.00 |
+| Daniel     | 10000.00 |
+| Daniel     |  1000.00 |
++------------+----------+
+8 rows in set (0.001 sec)
+
+MariaDB [ass3]> select last_name from employee
+    -> where first_name like '______';
++-----------+
+| last_name |
++-----------+
+| King      |
+| Faviet    |
+| Faviet    |
++-----------+
+3 rows in set (0.000 sec)
+
+MariaDB [ass3]> select last_name from employee
+    -> where last_name like '__e%';
++-----------+
+| last_name |
++-----------+
+| Greenberg |
++-----------+
+1 row in set (0.001 sec)
+
+MariaDB [ass3]> show tables;
++----------------+
+| Tables_in_ass3 |
++----------------+
+| department     |
+| dummy          |
+| dummy1         |
+| emp            |
+| employee       |
+| job            |
++----------------+
+6 rows in set (0.024 sec)
+
+MariaDB [ass3]> select * from job;
++-----------+-------------------------------+------------+------------+
+| Job_ID    | Job_Title                     | Min_salary | Max_Salary |
++-----------+-------------------------------+------------+------------+
+| Ac-Accnt  | Public Accountant             |       4200 |       9000 |
+| Ac-MGR    | Accountant Manager            |       8200 |      16000 |
+| AD-ASST   | Administration Assistant      |       3000 |       6000 |
+| AD-FIMGR  | Finance Manager               |       8200 |      16000 |
+| AD-PRES   | President                     |      20000 |      40000 |
+| AD-VP     | Administration Vice President |      15000 |      30000 |
+| FI-Accont | Accountant                    |       4200 |       9000 |
+| SA-MAN    | Sales Manager                 |      10000 |      20000 |
++-----------+-------------------------------+------------+------------+
+8 rows in set (0.234 sec)
+
+MariaDB [ass3]> update employee
+    -> set job_id = "Ac-Accnt"
+    -> where salary between 1000 and 5000;
+Query OK, 4 rows affected (0.006 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+
+MariaDB [ass3]> select * from employee;
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+| Employee_id | First_Name | Last_Name | Email         | Phone_Number | Hire_Date  | Job_Id     | Salary   | Commision_PCT | Manager_Id | Department_Id | pf     |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+|         100 | Steven     | King      | not available |   2147483647 | 1987-06-17 | 0000-00-00 | 24000.00 |          0.10 |        200 |            10 | 999.99 |
+|         101 | Neena      | Kocchar   | not available |   2147483647 | 1987-06-18 | 0000-00-00 | 17000.00 |          0.10 |        200 |            10 | 999.99 |
+|         102 | Lex        | DE Haan   | not available |   2147483647 | 1987-06-19 | 0000-00-00 | 17000.00 |          0.10 |        200 |            60 | 999.99 |
+|         103 | Alexander  | ANhold    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         104 | Bruce      | Ernast    | not available |   2147483647 | 1987-06-20 | 0000-00-00 | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         105 | David      | Austin    | not available |   2147483647 | 1987-06-22 | Ac-Accnt   |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         106 | David      | Valli     | not available |   2147483647 | 1987-06-23 | Ac-Accnt   |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         107 | Diara      | Lorentz   | not available |   2147483647 | 1987-06-24 | Ac-Accnt   |  5000.00 |          0.10 |        103 |            30 | 750.00 |
+|         108 | Nancy      | Greenberg | not available |   2147483647 | 1987-06-24 | 0000-00-00 | 12000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | 0000-00-00 | 10000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | Ac-Accnt   |  1000.00 |          0.10 |        145 |            80 | 150.00 |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+11 rows in set (0.000 sec)
+
+MariaDB [ass3]> update employee
+    -> set job_id = 'AD-PRES'
+    -> where salary between 10000 and 15000;
+Query OK, 4 rows affected (0.007 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+
+MariaDB [ass3]> select * from employee;
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+| Employee_id | First_Name | Last_Name | Email         | Phone_Number | Hire_Date  | Job_Id     | Salary   | Commision_PCT | Manager_Id | Department_Id | pf     |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+|         100 | Steven     | King      | not available |   2147483647 | 1987-06-17 | 0000-00-00 | 24000.00 |          0.10 |        200 |            10 | 999.99 |
+|         101 | Neena      | Kocchar   | not available |   2147483647 | 1987-06-18 | 0000-00-00 | 17000.00 |          0.10 |        200 |            10 | 999.99 |
+|         102 | Lex        | DE Haan   | not available |   2147483647 | 1987-06-19 | 0000-00-00 | 17000.00 |          0.10 |        200 |            60 | 999.99 |
+|         103 | Alexander  | ANhold    | not available |   2147483647 | 1987-06-20 | AD-PRES    | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         104 | Bruce      | Ernast    | not available |   2147483647 | 1987-06-20 | AD-PRES    | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         105 | David      | Austin    | not available |   2147483647 | 1987-06-22 | Ac-Accnt   |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         106 | David      | Valli     | not available |   2147483647 | 1987-06-23 | Ac-Accnt   |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         107 | Diara      | Lorentz   | not available |   2147483647 | 1987-06-24 | Ac-Accnt   |  5000.00 |          0.10 |        103 |            30 | 750.00 |
+|         108 | Nancy      | Greenberg | not available |   2147483647 | 1987-06-24 | AD-PRES    | 12000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | AD-PRES    | 10000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | Ac-Accnt   |  1000.00 |          0.10 |        145 |            80 | 150.00 |
++-------------+------------+-----------+---------------+--------------+------------+------------+----------+---------------+------------+---------------+--------+
+11 rows in set (0.000 sec)
+
+MariaDB [ass3]> update employee
+    -> set job_id = 'AD-ASST'
+    -> where salary not between 10000 and 15000
+    -> where salary between 1000 and 5000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'where salary between 1000 and 5000' at line 4
+MariaDB [ass3]> update employee
+    -> set job_id = 'AD-ASST'
+    -> where salary not between 10000 and 15000
+    -> and salary not between 5000 and 10000;
+Query OK, 4 rows affected (0.008 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+
+MariaDB [ass3]> select * from employee;
++-------------+------------+-----------+---------------+--------------+------------+----------+----------+---------------+------------+---------------+--------+
+| Employee_id | First_Name | Last_Name | Email         | Phone_Number | Hire_Date  | Job_Id   | Salary   | Commision_PCT | Manager_Id | Department_Id | pf     |
++-------------+------------+-----------+---------------+--------------+------------+----------+----------+---------------+------------+---------------+--------+
+|         100 | Steven     | King      | not available |   2147483647 | 1987-06-17 | AD-ASST  | 24000.00 |          0.10 |        200 |            10 | 999.99 |
+|         101 | Neena      | Kocchar   | not available |   2147483647 | 1987-06-18 | AD-ASST  | 17000.00 |          0.10 |        200 |            10 | 999.99 |
+|         102 | Lex        | DE Haan   | not available |   2147483647 | 1987-06-19 | AD-ASST  | 17000.00 |          0.10 |        200 |            60 | 999.99 |
+|         103 | Alexander  | ANhold    | not available |   2147483647 | 1987-06-20 | AD-PRES  | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         104 | Bruce      | Ernast    | not available |   2147483647 | 1987-06-20 | AD-PRES  | 10000.00 |          0.10 |        103 |            60 | 999.99 |
+|         105 | David      | Austin    | not available |   2147483647 | 1987-06-22 | Ac-Accnt |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         106 | David      | Valli     | not available |   2147483647 | 1987-06-23 | Ac-Accnt |  5000.00 |          0.10 |        103 |            60 | 750.00 |
+|         107 | Diara      | Lorentz   | not available |   2147483647 | 1987-06-24 | Ac-Accnt |  5000.00 |          0.10 |        103 |            30 | 750.00 |
+|         108 | Nancy      | Greenberg | not available |   2147483647 | 1987-06-24 | AD-PRES  | 12000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | AD-PRES  | 10000.00 |          0.10 |        145 |            80 | 999.99 |
+|         109 | Daniel     | Faviet    | not available |   2147483647 | 1987-06-26 | AD-ASST  |  1000.00 |          0.10 |        145 |            80 | 150.00 |
++-------------+------------+-----------+---------------+--------------+------------+----------+----------+---------------+------------+---------------+--------+
+11 rows in set (0.000 sec)
+
+MariaDB [ass3]> select distinct job_id from employee;
++----------+
+| job_id   |
++----------+
+| AD-ASST  |
+| AD-PRES  |
+| Ac-Accnt |
++----------+
+3 rows in set (0.001 sec)
+
+MariaDB [ass3]> select distinct job_id,name from employee;
+ERROR 1054 (42S22): Unknown column 'name' in 'field list'
+MariaDB [ass3]> select distinct job_id,name from first_employee;
+ERROR 1146 (42S02): Table 'ass3.first_employee' doesn't exist
+MariaDB [ass3]> select distinct job_id,first_name from employee;
++----------+------------+
+| job_id   | first_name |
++----------+------------+
+| AD-ASST  | Steven     |
+| AD-ASST  | Neena      |
+| AD-ASST  | Lex        |
+| AD-PRES  | Alexander  |
+| AD-PRES  | Bruce      |
+| Ac-Accnt | David      |
+| Ac-Accnt | Diara      |
+| AD-PRES  | Nancy      |
+| AD-PRES  | Daniel     |
+| AD-ASST  | Daniel     |
++----------+------------+
+10 rows in set (0.001 sec)
+
+MariaDB [ass3]> select * from employee
+    -> where last_name like ('Blake','scott','king','ford');
+ERROR 1241 (21000): Operand should contain 1 column(s)
+MariaDB [ass3]> select * from employee
+    -> where last_name like in  ('Blake','scott','king','ford');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'in  ('Blake','scott','king','ford')' at line 2
+MariaDB [ass3]> select * from employee
+    -> where last_name in like ('Blake','scott','king','ford');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'like ('Blake','scott','king','ford')' at line 2
+MariaDB [ass3]> select * from employee
+    -> where last_name in ('Blake','scott','king','ford');
++-------------+------------+-----------+---------------+--------------+------------+---------+----------+---------------+------------+---------------+--------+
+| Employee_id | First_Name | Last_Name | Email         | Phone_Number | Hire_Date  | Job_Id  | Salary   | Commision_PCT | Manager_Id | Department_Id | pf     |
++-------------+------------+-----------+---------------+--------------+------------+---------+----------+---------------+------------+---------------+--------+
+|         100 | Steven     | King      | not available |   2147483647 | 1987-06-17 | AD-ASST | 24000.00 |          0.10 |        200 |            10 | 999.99 |
++-------------+------------+-----------+---------------+--------------+------------+---------+----------+---------------+------------+---------------+--------+
+1 row in set (0.001 sec)
+
+MariaDB [ass3]>
